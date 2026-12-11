@@ -7,8 +7,8 @@
  * Setup: paste this file, then pick "setup" at the top and tap Run once.
  */
 
-// The name of the Google calendar your Skylight shows. Leave '' to use your main calendar.
-const CALENDAR_NAME = '';
+// The email of the Google account your Skylight uses (or the calendar's name). Leave '' to use your own main calendar.
+const SKYLIGHT_CALENDAR = '';
 
 const PROJECT = 'dodd-family';
 const BASE = 'https://firestore.googleapis.com/v1/projects/' + PROJECT + '/databases/(default)/documents';
@@ -23,9 +23,11 @@ function setup() {
 }
 
 function cal_() {
-  if (CALENDAR_NAME) {
-    const found = CalendarApp.getCalendarsByName(CALENDAR_NAME);
-    if (!found.length) throw new Error('No Google calendar named "' + CALENDAR_NAME + '". Check the spelling at the top of the script.');
+  if (SKYLIGHT_CALENDAR) {
+    const byId = CalendarApp.getCalendarById(SKYLIGHT_CALENDAR);
+    if (byId) return byId;
+    const found = CalendarApp.getCalendarsByName(SKYLIGHT_CALENDAR);
+    if (!found.length) throw new Error('Can\'t find the calendar "' + SKYLIGHT_CALENDAR + '". Check that it was shared with this account and accepted, and check the spelling at the top of the script.');
     return found[0];
   }
   return CalendarApp.getDefaultCalendar();
